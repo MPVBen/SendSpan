@@ -4,7 +4,7 @@ SendSpan is a GTK 4 and Libadwaita app for sharing files, folders, text and link
 
 [Guide en français](docs/README.fr.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
-**Release candidate.** SendSpan is the new name for TailShare. This build is `2.0.0-rc.1` (Debian version `2.0.0~rc1-1`) and targets Ubuntu 26.04 with GNOME 50. The maintainer tested the TailShare development build on that desktop. The renamed package and migration have been checked in isolated environments. [Audit and measurements](AUDIT-2.0.md)
+**Release candidate.** This build is `2.0.0-rc.1` (Debian version `2.0.0~rc1-1`) and targets Ubuntu 26.04 with GNOME 50. The maintainer tested the TailShare development build on that desktop. The renamed package and migration have been checked in isolated environments. [Audit and measurements](AUDIT-2.0.md)
 
 <!-- screenshots:start -->
 ## Screenshots
