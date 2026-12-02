@@ -1,0 +1,10 @@
+{
+  "uuid": "tailshare-panel@tailshare.local",
+  "name": "SendSpan",
+  "description": "Menu de partage et état Tailscale",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.tailshare-panel",
+  "version": 2
+}

@@ -1,0 +1,42 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      SENDSPAN_LANG: fr
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends appstream desktop-file-utils libglib2.0-bin python3-pil
+      - name: Run unit tests and validate sources
+        run: |
+          /usr/bin/python3 -m unittest discover -s tests -v
+          /usr/bin/python3 -m compileall -q src install.py tests
+          bash -n packaging/build-deb.sh
+          bash -n install.sh
+          sh -n packaging/sendspan
+          for script in panel/*.js; do node --input-type=module --check < "$script"; done
+          python3 -m json.tool panel/metadata.json > /dev/null
+          glib-compile-schemas --strict --dry-run panel/schemas
+          desktop-file-validate packaging/io.github.mpvben.sendspan.desktop
+      - name: Build and verify the development package
+        run: |
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH
+          bash packaging/build-deb.sh "$RUNNER_TEMP/sendspan.deb"
+          bash packaging/build-deb.sh "$RUNNER_TEMP/rebuild.deb"
+          cmp "$RUNNER_TEMP/sendspan.deb" "$RUNNER_TEMP/rebuild.deb"
+          dpkg-deb --info "$RUNNER_TEMP/sendspan.deb"
+          dpkg-deb --contents "$RUNNER_TEMP/sendspan.deb"
+          bash packaging/check-deb.sh "$RUNNER_TEMP/sendspan.deb"

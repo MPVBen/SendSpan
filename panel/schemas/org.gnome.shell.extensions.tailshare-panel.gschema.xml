@@ -1,0 +1,4 @@
+<schemalist><schema id="org.gnome.shell.extensions.tailshare-panel" path="/org/gnome/shell/extensions/tailshare-panel/">
+<key name="show-recent" type="b"><default>true</default><summary>Afficher les fichiers récents</summary></key>
+<key name="auto-refresh" type="b"><default>true</default><summary>Actualiser automatiquement</summary></key>
+</schema></schemalist>

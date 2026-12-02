@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SendSpan
+Comment=Private file and text sharing via Tailscale
+Comment[fr]=Partage privé de fichiers et de texte via Tailscale
+Exec=sendspan
+Icon=io.github.mpvben.sendspan
+Terminal=false
+Categories=Network;
+StartupNotify=true
+StartupWMClass=io.github.mpvben.sendspan
+X-GNOME-UsesNotifications=true

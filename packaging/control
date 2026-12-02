@@ -1,0 +1,14 @@
+Package: sendspan
+Section: net
+Priority: optional
+Architecture: all
+Homepage: https://github.com/MPVBen/SendSpan
+Maintainer: Maxime Benonit <163005352+MPVBen@users.noreply.github.com>
+Depends: python3 (>= 3.12), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.4), python3-nautilus, nautilus, libnotify-bin, xdg-user-dirs, xdg-utils, systemd, libglib2.0-bin, tailscale
+Recommends: python3-pil, wl-clipboard
+Description: Private file and text sharing using Tailscale Taildrop
+ Native GTK4 and Libadwaita desktop application with Nautilus and
+ GNOME Shell integrations, local history and automatic reception.
+ After installing, run sendspan setup as your desktop user to enable
+ personal integrations, or sendspan update to refresh existing copies.
+ Tailscale is configured separately.

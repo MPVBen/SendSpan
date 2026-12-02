@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mpvben.sendspan</id>
+  <name>SendSpan</name>
+  <summary>Share files and text between your devices</summary>
+  <summary xml:lang="fr">Partagez des fichiers et du texte entre vos appareils</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.mpvben">
+    <name>Maxime Benonit</name>
+  </developer>
+  <description>
+    <p>Send files, folders, text and links between your own devices with Tailscale Taildrop. Browse recent transfers, receive files automatically and send directly from Nautilus.</p>
+    <p xml:lang="fr">Envoyez des fichiers, dossiers, textes et liens entre vos appareils avec Tailscale Taildrop. Consultez l’historique, recevez des fichiers automatiquement et envoyez-les depuis Nautilus.</p>
+  </description>
+  <url type="homepage">https://github.com/MPVBen/SendSpan</url>
+  <content_rating type="oars-1.1"/>
+  <launchable type="desktop-id">io.github.mpvben.sendspan.desktop</launchable>
+  <provides>
+    <binary>sendspan</binary>
+  </provides>
+  <releases>
+    <release type="development" version="2.0.0-rc.1" date="2026-12-02"/>
+  </releases>
+</component>

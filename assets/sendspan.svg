@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!--
+  SPDX-FileCopyrightText: 2026 Maxime Benonit
+  SPDX-License-Identifier: CC-BY-4.0
+  -->
+  <title>SendSpan</title>
+  <desc>Two devices with send and receive routes on a blue-to-green tile.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#24558a"/>
+      <stop offset="1" stop-color="#18756e"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="25" fill="url(#brand)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26" y="52" width="25" height="24" rx="6"/>
+    <rect x="77" y="52" width="25" height="24" rx="6"/>
+    <path d="M37 39a12 12 0 0 1 12-12h43m-9-9 9 9-9 9"/>
+    <path d="M91 89a12 12 0 0 1-12 12H36m9-9-9 9 9 9"/>
+  </g>
+</svg>

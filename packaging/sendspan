@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+ROOT=/usr/share/sendspan
+case "${1:-}" in
+  --version|version) exec /usr/bin/python3 "$ROOT/src/sendspan_meta.py";;
+  setup) shift
+    if [ ! -e "$HOME/.config/airdrop-maison/target" ] && [ "$#" -eq 0 ]; then
+      exec /usr/bin/python3 "$ROOT/install.py" --defer-target
+    fi
+    exec /usr/bin/python3 "$ROOT/install.py" "$@";;
+  update|update-ui) shift; exec /usr/bin/python3 "$ROOT/install.py" --update "$@";;
+  rollback) shift; exec /usr/bin/python3 "$ROOT/install.py" --rollback "$@";;
+  uninstall) shift; exec /usr/bin/python3 "$ROOT/install.py" --uninstall "$@";;
+  *) exec /usr/bin/python3 "$ROOT/src/ui.py" "$@";;
+esac
